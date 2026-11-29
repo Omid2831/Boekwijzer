@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
 import { colors } from '@/constants/theme';
+import { SavedPlacesProvider } from '@/context/SavedPlacesContext';
 
 /**
  * Hoofdlayout van de app.
@@ -9,7 +10,7 @@ import { colors } from '@/constants/theme';
  */
 export default function RootLayout() {
   return (
-    <>
+    <SavedPlacesProvider>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
@@ -20,6 +21,6 @@ export default function RootLayout() {
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       </Stack>
-    </>
+    </SavedPlacesProvider>
   );
 }
