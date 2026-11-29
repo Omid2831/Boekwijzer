@@ -76,7 +76,7 @@ De ID's verwijzen naar de eisen uit het document *Stap 1 – Inventarisatie en o
 
 ## Installeren en starten
 
-**Nodig:** [Node.js](https://nodejs.org) (versie 20 of nieuwer) en de app **Expo Go** op je Android-telefoon (Play Store). Voor de emulator: Android Studio.
+**Nodig:** [Node.js](https://nodejs.org) **24 LTS** (Expo SDK 58 ondersteunt Node 22.13+, 24.3+ en 26+; oneven versies zoals Node 25 niet) en de app **Expo Go** op je Android-telefoon (Play Store). Voor de emulator: Android Studio.
 
 ```bash
 # 1. Afhankelijkheden installeren
