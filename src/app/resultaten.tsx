@@ -7,7 +7,7 @@ import { EmptyView, ErrorView, LoadingView } from '@/components/StateView';
 import { colors, fontSize, spacing } from '@/constants/theme';
 import { useSavedPlaces } from '@/context/SavedPlacesContext';
 import { ErrorKind, toAppError } from '@/services/errors';
-import { geocodeCity, searchPlaces } from '@/services/places';
+import { activeSource, searchByCity, searchNearby } from '@/services/places';
 import { Place, PlaceFilter } from '@/types/place';
 
 type State =
@@ -43,11 +43,10 @@ export default function ResultsScreen() {
   /** Haalt de resultaten op en geeft de nieuwe toestand terug. */
   const fetchResults = useCallback(async (): Promise<State> => {
     try {
-      const center =
+      const places =
         params.mode === 'nearby'
-          ? { lat: Number(params.lat), lon: Number(params.lon) }
-          : await geocodeCity(params.query ?? '');
-      const places = await searchPlaces(center, filter);
+          ? await searchNearby({ lat: Number(params.lat), lon: Number(params.lon) }, filter)
+          : await searchByCity(params.query ?? '', filter);
       return { status: 'done', places };
     } catch (error) {
       return { status: 'error', kind: toAppError(error).kind };
@@ -93,6 +92,7 @@ export default function ResultsScreen() {
               {state.places.length} {state.places.length === 1 ? 'plek' : 'plekken'} gevonden
             </Text>
           }
+          ListFooterComponent={<Text style={styles.attribution}>Bron: {activeSource.attribution}</Text>}
           ItemSeparatorComponent={() => <View style={{ height: spacing.sm }} />}
           renderItem={({ item }) => (
             <PlaceCard
@@ -109,5 +109,6 @@ export default function ResultsScreen() {
 
 const styles = StyleSheet.create({
   list: { padding: spacing.md, width: '100%', maxWidth: 720, alignSelf: 'center' },
+  attribution: { fontSize: fontSize.small, color: colors.textMuted, marginTop: spacing.md, textAlign: 'center' },
   count: { fontSize: fontSize.body, color: colors.textMuted, marginBottom: spacing.sm },
 });

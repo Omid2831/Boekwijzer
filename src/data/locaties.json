@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "naam": "Park Oog in Al",
+    "categorie": "Park",
+    "plaats": "Utrecht",
+    "omschrijving": "Een groen park waar bezoekers kunnen wandelen en ontspannen.",
+    "latitude": 52.0875,
+    "longitude": 5.0872
+  },
+  {
+    "id": 2,
+    "naam": "Griftpark",
+    "categorie": "Park",
+    "plaats": "Utrecht",
+    "omschrijving": "Een stadspark met ruimte voor recreatie.",
+    "latitude": 52.1008,
+    "longitude": 5.1264
+  },
+  {
+    "id": 3,
+    "naam": "Wilhelminapark",
+    "categorie": "Park",
+    "plaats": "Utrecht",
+    "omschrijving": "Groot stadspark met vijver, bankjes en veel ruimte om te wandelen.",
+    "latitude": 52.0868,
+    "longitude": 5.1386
+  },
+  {
+    "id": 4,
+    "naam": "Máximapark",
+    "categorie": "Park",
+    "plaats": "Utrecht",
+    "omschrijving": "Groot park in Leidsche Rijn met speelplekken en wandelroutes.",
+    "latitude": 52.095,
+    "longitude": 5.048
+  },
+  {
+    "id": 5,
+    "naam": "Julianapark",
+    "categorie": "Park",
+    "plaats": "Utrecht",
+    "omschrijving": "Wijkpark met oude bomen en een hertenkamp.",
+    "latitude": 52.106,
+    "longitude": 5.096
+  },
+  {
+    "id": 6,
+    "naam": "Landgoed Amelisweerd",
+    "categorie": "Natuurgebied",
+    "plaats": "Utrecht",
+    "omschrijving": "Bos langs de Kromme Rijn met wandelpaden en oude bomen.",
+    "latitude": 52.077,
+    "longitude": 5.168
+  },
+  {
+    "id": 7,
+    "naam": "Gagelbos",
+    "categorie": "Natuurgebied",
+    "plaats": "Utrecht",
+    "omschrijving": "",
+    "latitude": 52.122,
+    "longitude": 5.056
+  },
+  {
+    "id": 8,
+    "naam": "Noorderpark Ruigenhoek",
+    "categorie": "Natuurgebied",
+    "plaats": "Utrecht",
+    "omschrijving": "Natuurgebied met water, rietlanden en fietspaden.",
+    "latitude": 52.125,
+    "longitude": 5.11
+  },
+  {
+    "id": 9,
+    "naam": "Speeltuin Griftpark",
+    "categorie": "Speeltuin",
+    "plaats": "Utrecht",
+    "omschrijving": "Speeltuin in het Griftpark met klimtoestellen.",
+    "latitude": 52.0985,
+    "longitude": 5.124
+  },
+  {
+    "id": 10,
+    "naam": "Speeltuin Wilhelminapark",
+    "categorie": "Speeltuin",
+    "plaats": "Utrecht",
+    "omschrijving": "Kleine speeltuin met schommels en een zandbak.",
+    "latitude": 52.086,
+    "longitude": 5.1395
+  },
+  {
+    "id": 11,
+    "naam": "Vondelpark",
+    "categorie": "Park",
+    "plaats": "Amsterdam",
+    "omschrijving": "Bekend stadspark met grasvelden, vijvers en een openluchttheater.",
+    "latitude": 52.358,
+    "longitude": 4.8686
+  },
+  {
+    "id": 12,
+    "naam": "Amsterdamse Bos",
+    "categorie": "Natuurgebied",
+    "plaats": "Amstelveen",
+    "omschrijving": "Groot bos met wandel- en fietspaden en een geitenboerderij.",
+    "latitude": 52.3233,
+    "longitude": 4.8366
+  }
+]

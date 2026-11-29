@@ -57,7 +57,7 @@ export default function PlaceDetailScreen() {
           </Text>
           <Text style={styles.type}>{placeTypeLabels[place.type].toUpperCase()}</Text>
 
-          <InfoRow icon="location" text={place.address || 'Adres onbekend'} />
+          <InfoRow icon="location" text={place.address || 'Geen adres bekend – bekijk de ligging in de kaarten-app'} />
           {distance && <InfoRow icon="walk" text={`${distance} van het zoekpunt`} />}
 
           <Text style={place.description ? styles.description : styles.noDescription}>

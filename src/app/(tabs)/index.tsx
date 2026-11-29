@@ -7,7 +7,7 @@ import { AppButton } from '@/components/AppButton';
 import { InfoBanner } from '@/components/InfoBanner';
 import { TypeFilter } from '@/components/TypeFilter';
 import { colors, fontSize, radius, spacing, touchTarget } from '@/constants/theme';
-import { isDemoMode } from '@/services/places';
+import { isTestData } from '@/services/places';
 import { PlaceFilter } from '@/types/place';
 
 type LocationNotice = 'denied' | 'unavailable' | null;
@@ -91,10 +91,10 @@ export default function SearchScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-      {isDemoMode && (
+      {isTestData && (
         <InfoBanner
-          title="Demo-modus"
-          text="Er is geen API-sleutel ingesteld. De app toont voorbeeldlocaties uit Utrecht."
+          title="Testgegevens"
+          text="De app gebruikt locaties uit locaties.json (bijvoorbeeld Utrecht of Amsterdam)."
         />
       )}
 
