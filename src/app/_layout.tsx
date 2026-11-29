@@ -19,7 +19,9 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: colors.background },
         }}
       >
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Zoeken' }} />
+        <Stack.Screen name="resultaten" options={{ title: 'Resultaten' }} />
+        <Stack.Screen name="locatie/[id]" options={{ title: 'Plek' }} />
       </Stack>
     </SavedPlacesProvider>
   );
