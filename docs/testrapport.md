@@ -12,7 +12,7 @@
 |---|---|---|
 | TypeScript | `npm run typecheck` | ✅ geen fouten |
 | ESLint | `npm run lint` | ✅ geen fouten |
-| Unit tests | `npm test` | ✅ 16 van 16 geslaagd |
+| Unit tests | `npm test` | ✅ 28 van 28 geslaagd |
 
 ## Handmatige tests per eis
 
@@ -25,8 +25,11 @@
 | T5 | F5 | Tik op *Zoek in mijn buurt* → *Liever niet* | Melding *Geen locatie? Geen probleem.*; zoeken op plaats werkt nog | |
 | T6 | F5 | Weiger de Android-toestemming | Zelfde melding; app crasht niet | |
 | T7 | F5 | Zet locatie uit in Android en tik op *Zoek in mijn buurt* | Melding *Je locatie is nu niet beschikbaar* | |
-| T8 | F6 | Start met een geldige API-sleutel in `.env` | Geen demo-melding; echte plekken uit Geoapify | |
-| T9 | F7 | Open de tab *Activiteiten* | Alleen komende activiteiten met datum, tijd en plek | |
+| T8 | F6 | `EXPO_PUBLIC_DATA_SOURCE=geoapify` + geldige sleutel in `.env` | Geen testgegevens-melding; echte plekken; onder de lijst *Powered by Geoapify* | |
+| T8b | F6 | `EXPO_PUBLIC_DATA_SOURCE=overpass` in `.env` | Echte plekken uit OpenStreetMap; onder de lijst *© OpenStreetMap-bijdragers* | |
+| T8c | F6 | `EXPO_PUBLIC_DATA_SOURCE=lokaal`, zoek *Utrecht* | Melding *Testgegevens*; o.a. Park Oog in Al en Griftpark uit locaties.json | |
+| T8d | NF4 | Overpass terwijl de server druk is | Melding *De gegevensbron is even druk* + *Opnieuw proberen* | |
+| T9 | F7 | Open de tab *Activiteiten* | Alleen komende activiteiten uit activiteiten.json, met datum, tijd en plek (o.a. *Samen wandelen* op 10 april) | |
 | T10 | F8 | Bewaar een plek, sluit de app helemaal af en open hem opnieuw | Plek staat nog in *Bewaard* | |
 | T11 | F9 | Open een bewaarde plek → *Verwijder uit bewaard* | Plek verdwijnt uit *Bewaard*; lege toestand als de lijst leeg is | |
 | T12 | F10 | Tik op *Open in kaarten-app* | Google Maps opent op de juiste plek | |
@@ -42,6 +45,8 @@
 
 ## Bekende beperkingen
 
-- In demo-modus (zonder API-sleutel) geeft elke plaatsnaam de voorbeeldlocaties in Utrecht.
+- Met de lokale testgegevens werken alleen de plaatsen uit locaties.json (Utrecht, Amsterdam, Amstelveen); andere plaatsen geven *Plaats niet gevonden*.
+- De publieke Overpass-server is soms overbelast. Tijdens het bouwen (29 november 2026) gaf hij meerdere keren een time-out. Gebruik voor een demo daarom Geoapify of de lokale gegevens.
+- Bij Overpass hebben veel speeltuinen in OpenStreetMap geen naam of adres; ze heten dan *Speeltuin*.
 - Bewaarde plekken zijn weg als de app wordt verwijderd of als je een nieuwe telefoon neemt (geen account; bewuste keuze).
-- Geoapify heeft niet bij elke plek een omschrijving; dan staat er *Geen omschrijving beschikbaar*.
+- Geoapify en Overpass hebben niet bij elke plek een omschrijving; dan staat er *Geen omschrijving beschikbaar*.
