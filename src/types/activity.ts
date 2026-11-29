@@ -1,12 +1,24 @@
-/** Een activiteit van Stichting BuitenSamen (F7). */
+/**
+ * Een activiteit zoals hij in activiteiten.json staat
+ * (formaat uit de opdracht "BuitenWijzer databronnen").
+ */
+export interface ActivityJson {
+  id: number;
+  titel: string;
+  /** Datum als "JJJJ-MM-DD", bijvoorbeeld "2027-04-10". */
+  datum: string;
+  /** Tijd als "UU:MM", bijvoorbeeld "10:00". */
+  tijd: string;
+  locatie: string;
+  omschrijving?: string;
+}
+
+/** Een activiteit zoals de app hem gebruikt (F7). */
 export interface Activity {
   id: string;
   title: string;
-  /** Begintijd in ISO-formaat, bijvoorbeeld "2026-12-06T10:00:00+01:00". */
+  /** Begintijd in ISO-formaat (lokale tijd), bijvoorbeeld "2027-04-10T10:00". */
   start: string;
-  /** Waar de activiteit is. */
   location: string;
-  /** Precieze verzamelplek (optioneel). */
-  meetingPoint?: string;
   description?: string;
 }

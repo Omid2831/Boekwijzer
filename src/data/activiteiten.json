@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "titel": "Samen wandelen",
+    "datum": "2027-04-10",
+    "tijd": "10:00",
+    "locatie": "Griftpark",
+    "omschrijving": "Een gezamenlijke wandeling door het park."
+  },
+  {
+    "id": 2,
+    "titel": "Buurtopruimdag",
+    "datum": "2027-04-17",
+    "tijd": "13:30",
+    "locatie": "Park Oog in Al",
+    "omschrijving": "Samen de buurt schoon en groen houden."
+  },
+  {
+    "id": 3,
+    "titel": "Winterwandeling",
+    "datum": "2026-12-06",
+    "tijd": "10:00",
+    "locatie": "Landgoed Amelisweerd",
+    "omschrijving": "Rustige wandeling van ongeveer 5 km door het bos. Verzamelen bij de parkeerplaats aan de Koningsweg."
+  },
+  {
+    "id": 4,
+    "titel": "Opruimactie",
+    "datum": "2026-12-12",
+    "tijd": "13:30",
+    "locatie": "Griftpark",
+    "omschrijving": "Samen het park schoonmaken. Grijpers en handschoenen zijn aanwezig."
+  },
+  {
+    "id": 5,
+    "titel": "Vogels kijken",
+    "datum": "2027-01-16",
+    "tijd": "09:00",
+    "locatie": "Máximapark",
+    "omschrijving": "Een vrijwilliger vertelt over de vogels in het park. Neem een verrekijker mee als je die hebt."
+  },
+  {
+    "id": 6,
+    "titel": "Natuurexcursie",
+    "datum": "2027-02-13",
+    "tijd": "10:30",
+    "locatie": "Gagelbos",
+    "omschrijving": "Excursie met een natuurgids. Trek stevige schoenen aan."
+  },
+  {
+    "id": 7,
+    "titel": "Herfstwandeling",
+    "datum": "2026-10-18",
+    "tijd": "10:00",
+    "locatie": "Landgoed Amelisweerd",
+    "omschrijving": "Deze activiteit is al geweest en wordt daarom niet getoond."
+  }
+]

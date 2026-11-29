@@ -96,7 +96,6 @@ function ActivityCard({ activity }: { activity: Activity }) {
           <Ionicons name="location" size={18} color={colors.textMuted} />
           <Text style={styles.meta}>
             {activity.location}
-            {activity.meetingPoint ? ` – ${activity.meetingPoint}` : ''}
           </Text>
         </View>
         {activity.description && <Text style={styles.description}>{activity.description}</Text>}
