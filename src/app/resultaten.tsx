@@ -40,23 +40,32 @@ export default function ResultsScreen() {
   const filter: PlaceFilter = params.type ?? 'alles';
   const [state, setState] = useState<State>({ status: 'loading' });
 
-  const load = useCallback(async () => {
-    setState({ status: 'loading' });
+  /** Haalt de resultaten op en geeft de nieuwe toestand terug. */
+  const fetchResults = useCallback(async (): Promise<State> => {
     try {
       const center =
         params.mode === 'nearby'
           ? { lat: Number(params.lat), lon: Number(params.lon) }
           : await geocodeCity(params.query ?? '');
       const places = await searchPlaces(center, filter);
-      setState({ status: 'done', places });
+      return { status: 'done', places };
     } catch (error) {
-      setState({ status: 'error', kind: toAppError(error).kind });
+      return { status: 'error', kind: toAppError(error).kind };
     }
   }, [params.mode, params.query, params.lat, params.lon, filter]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    let active = true;
+    fetchResults().then((next) => active && setState(next));
+    return () => {
+      active = false; // scherm is gesloten: resultaat negeren
+    };
+  }, [fetchResults]);
+
+  function retry() {
+    setState({ status: 'loading' });
+    fetchResults().then(setState);
+  }
 
   const title =
     params.mode === 'nearby' ? `${titles[filter]} in de buurt` : `${titles[filter]} bij ${params.query}`;
@@ -65,7 +74,7 @@ export default function ResultsScreen() {
     <>
       <Stack.Screen options={{ title }} />
       {state.status === 'loading' && <LoadingView text="Plekken worden opgehaald..." />}
-      {state.status === 'error' && <ErrorView kind={state.kind} onRetry={load} />}
+      {state.status === 'error' && <ErrorView kind={state.kind} onRetry={retry} />}
       {state.status === 'done' && state.places.length === 0 && (
         <EmptyView
           icon="search"

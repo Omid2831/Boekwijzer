@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FlatList, RefreshControl, StyleSheet, Text, View } from 'react-native';
 
 import { EmptyView, ErrorView, LoadingView } from '@/components/StateView';
@@ -14,33 +14,37 @@ type State =
   | { status: 'error'; kind: ErrorKind }
   | { status: 'done'; activities: Activity[] };
 
+/** Haalt de activiteiten op en geeft de nieuwe toestand terug. */
+async function fetchActivities(): Promise<State> {
+  try {
+    return { status: 'done', activities: await getUpcomingActivities() };
+  } catch (error) {
+    return { status: 'error', kind: toAppError(error).kind };
+  }
+}
+
 /** Overzicht van komende activiteiten: wat, waar en hoe laat (F7). */
 export default function ActivitiesScreen() {
   const [state, setState] = useState<State>({ status: 'loading' });
   const [refreshing, setRefreshing] = useState(false);
 
-  const load = useCallback(async () => {
-    try {
-      const activities = await getUpcomingActivities();
-      setState({ status: 'done', activities });
-    } catch (error) {
-      setState({ status: 'error', kind: toAppError(error).kind });
-    }
-  }, []);
-
   useEffect(() => {
-    load();
-  }, [load]);
+    let active = true;
+    fetchActivities().then((next) => active && setState(next));
+    return () => {
+      active = false;
+    };
+  }, []);
 
   async function onRefresh() {
     setRefreshing(true);
-    await load();
+    setState(await fetchActivities());
     setRefreshing(false);
   }
 
   function retry() {
     setState({ status: 'loading' });
-    load();
+    fetchActivities().then(setState);
   }
 
   if (state.status === 'loading') return <LoadingView text="Activiteiten worden opgehaald..." />;
